@@ -1,0 +1,30 @@
+{
+  "crossref": {
+    "n": 12,
+    "successes": 12,
+    "errors": 0,
+    "recall_at_1": 0.5833333333333334,
+    "recall_at_10": 0.75,
+    "mrr_at_10": 0.6064814814814815,
+    "median_ms_success": 3042.55
+  },
+  "openalex": {
+    "n": 12,
+    "successes": 12,
+    "errors": 0,
+    "recall_at_1": 0.9166666666666666,
+    "recall_at_10": 1.0,
+    "mrr_at_10": 0.9583333333333334,
+    "median_ms_success": 1733.1
+  },
+  "paired_recall_at_1_difference": {
+    "comparison": "openalex minus crossref",
+    "n": 12,
+    "difference": 0.3333333333333333,
+    "bootstrap_95_percentile_interval": [
+      0.08333333333333333,
+      0.5833333333333334
+    ],
+    "note": "Exploratory paired bootstrap over 12 hand-selected papers; not population inference."
+  }
+}

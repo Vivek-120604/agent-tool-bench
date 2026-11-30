@@ -1,55 +1,49 @@
-# Agent Tool Selection Benchmark
+# Literature Retrieval Audit
 
-A small, reproducible evaluation of one decision agents make: choosing a tool, or abstaining when no suitable tool is available. Built as an independent portfolio project inspired by the evaluation problems described in [Openbenchmarks' public role](https://www.ycombinator.com/companies/openbenchmarks/jobs/ZCHAmPD-founding-engineer-ai-backend-remote-india). It is not affiliated with Openbenchmarks and does not use its datasets or results.
+An independent, reproducible pilot comparing Crossref and OpenAlex on the same scientific paper lookup tasks. It records actual API requests and the returned top-ten metadata so a reader can inspect every hit and miss. This is portfolio research inspired by the public evaluation work of [Openbenchmarks](https://openbenchmarks.com/); it is not affiliated with Openbenchmarks, Crossref, or OpenAlex.
 
-**[Try the live demo](https://agent-tool-bench.vercel.app/)**
+**[Interactive results](https://agent-tool-bench.vercel.app/)** · [Frozen DOI cases](data/literature_cases.jsonl) · [Per-request evidence](evidence/literature_run.jsonl) · [Machine-readable summary](evidence/summary.json)
 
-## Why this matters
+## Research question
 
-Choosing an inappropriate tool can leak a request to the wrong source, waste a call or lead to an unsupported answer. This prototype isolates tool selection before adding harder end-to-end agent behavior.
+For a known DOI and its exact paper title, where does each public scholarly index return that DOI among its first ten results? The same frozen title is sent once to each provider; execution order is shuffled with seed 42. Each result row contains the request URL, UTC timestamp, status, elapsed time, normalized top-ten titles and DOI identifiers, and rank of the expected DOI. No LLM was used and no real agent was run.
 
-## Run locally
+## Observed pilot results
 
-Requires Python 3.9+ and no third-party packages. From this directory:
+One run on 30 November 2026, 12 hand-selected papers, 24 requests; all returned HTTP 200. Each denominator includes errors as misses. Client-side elapsed time includes network and parsing overhead.
+
+| Metric | Crossref | OpenAlex |
+| --- | ---: | ---: |
+| Recall@1 | 7/12 (58.3%) | 11/12 (91.7%) |
+| Recall@10 | 9/12 (75.0%) | 12/12 (100%) |
+| MRR@10 | 0.606 | 0.958 |
+| Median successful request | 3,043 ms | 1,733 ms |
+| Request errors | 0/12 | 0/12 |
+
+In this pilot, OpenAlex's Recall@1 was 4/12 higher. A paired 5,000-resample percentile bootstrap over these 12 cases gives an exploratory interval of approximately +8.3 to +58.3 percentage points. This is **not population inference**: the sample is tiny, hand-picked and non-random. A single run cannot establish which service is generally better or faster. Exact titles were retrieved from Crossref's DOI metadata, which may create source-specific matching bias. This experiment measures DOI lookup, not task completion, answer correctness, provider costs or research quality. No price comparisons are made.
+
+The browser view lets you filter differing ranks or misses and inspect the individual results. Data is point-in-time: index content, ranking, endpoint behavior and latency can change. We store normalized response fields rather than full raw HTTP bodies, so the committed evidence cannot independently prove the original server response; live reproduction is needed for that.
+
+## Reproduce
+
+Python 3.9+, standard library only. The included frozen dataset was generated from a hand-selected DOI list by resolving each DOI through Crossref. Re-seeding can change title metadata and hence the dataset hash; use the committed dataset for a comparable rerun.
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 benchmark.py --selector lexical --out results/lexical.json
-python3 benchmark.py --selector rules --out results/rules.json
+python3 real_benchmark.py run --out /tmp/literature-run.jsonl
+python3 real_benchmark.py summary --out /tmp/literature-run.jsonl
+python3 -m http.server 8000
 ```
 
-The optional static browser interface is in `index.html`. Serve this directory over HTTP (for example, `python3 -m http.server 8000`) and visit `http://localhost:8000`; it loads the same cases and runs equivalent selectors locally. The browser demo does not call a model or external API.
+Open `http://localhost:8000` for the committed pilot results. Live reruns make 24 public API requests; they require network access and are subject to provider terms and rate limits. Results, time and ranking can change. The current script does not retry failures; each request is logged as a hit, miss or error. An interrupted run writes partial evidence, so verify each provider has all 12 cases before interpreting a summary.
 
-Each run emits an overall score, scores per category, error count, individual failures, per-case elapsed time, and a SHA-256 hash of the exact dataset bytes. Generated reports are ignored by Git. Latencies include local Python overhead and are not representative of API or production latency.
+For each returned DOI, the first occurrence in the top ten determines rank; unavailable or unmatched DOIs count as misses. Recall@k counts ranks ≤ k; MRR@10 averages reciprocal rank with zero for misses. Bootstrap resamples paired per-case Recall@1 differences with replacement using a fixed seed. No adjustment is made for multiple comparisons.
 
-### Optional: test a model
+## Roadmap
 
-The model adapter makes one chat-completions request per case to an OpenAI-compatible endpoint. It asks for one tool call but **does not execute tools**. Requests cost money according to the provider and transmit all case prompts to the configured endpoint. Only use an endpoint you trust; do not include private data or credentials in the dataset. Default endpoint is OpenAI's chat completions URL.
+- Pre-register a larger independently selected DOI cohort and use independently authored paraphrased information needs.
+- Evaluate repeated, interleaved runs with confidence intervals and explicit provider configurations; capture rate-limit and request failures.
+- Archive response bodies where terms permit and validate gold records against independent sources.
+- Add full retrieval-to-answer tasks, reference-grounded scoring, cost and quality/latency tradeoffs only after defining comparable task and pricing assumptions.
 
-```bash
-export BENCH_API_KEY='your-key'
-python3 benchmark.py --selector model --model YOUR_MODEL --out results/model.json
-```
-
-To use a compatible service, supply `--endpoint https://your-provider.example/v1/chat/completions`. The selected model must support the required tool-calling format and temperature setting. Model mode has not been verified against a live provider in this project. Errors are recorded as failures and cause a nonzero exit code; a failed request is never silently dropped. Keys are read from the environment and never written to reports.
-
-## Dataset and scoring
-
-`data/cases.jsonl` contains 28 hand-written synthetic requests: six public-web, six internal-document, six account-lookup, six abstention and four conflicting-cue cases. Each has one intended tool label. Account identifiers are fictional. Accuracy is exact match between selected and expected tool, with failures and error types visible per case. The `abstain` tool covers missing identifiers and unsupported operations.
-
-**What it does not measure:** actual tool execution, whether retrieved information is correct, downstream task success, ranking quality, costs, recovery from a failed tool response, or production scale. The conflict category tests competing words, not a tool outage. This is an intentionally small hand-authored development set, not a statistically representative or held-out benchmark.
-
-## Local baseline results
-
-Reproduced with Python 3 using the commands above:
-
-| Selector | Overall | Abstention | Conflicting cues |
-| --- | ---: | ---: | ---: |
-| Lexical overlap | 15/28 (53.6%) | 1/6 | 1/4 |
-| Handwritten rules | 27/28 (96.4%) | 6/6 | 3/4 |
-
-The rules were designed while inspecting these same cases, so this is an **in-sample demonstration**, not evidence of generalization or a fair estimate of real-world performance. In `conflict-02`, the rules pick documentation search even though the request asks for public news and says *not* to use the internal guide: a negated keyword still triggers the docs rule. The lexical baseline chooses an account tool for several unsupported actions because of superficial word overlap. A meaningful next experiment would freeze the selector, create a separately authored held-out set, and report uncertainty and paired outcomes across cases.
-
-## Add cases
-
-Add one JSON object per line with `id`, `category`, `prompt` and `expected_tool`. Valid labels are `web_search`, `docs_search`, `account_lookup` and `abstain`. IDs must be unique. Prefer specific, unambiguous labels and keep additional evaluation cases separate from cases used to write rules.
+`benchmark.py` and `data/cases.jsonl` retain the original synthetic tool-selection prototype. Its in-sample rule-based results are not evidence of model or provider performance and are separate from the literature pilot.

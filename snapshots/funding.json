@@ -1,0 +1,42 @@
+[
+  {
+    "question": "How much did MaxQ Medical raise in its latest funding round?",
+    "answer": "$31.5 million",
+    "rank": 1,
+    "url": "https://prnewswire.com/news-releases/maxq-medical-raises-31-5-million-series-a-backed-by-olympus-to-advance-its-prostate-care-platform-302855815.html",
+    "at": "2026-11-30T09:04:40.992549+00:00",
+    "dataset_sha256": "132bd52949f5cfc5437aa8a28fdeb42240fb1855b24e9e1bb63a5de230d72717"
+  },
+  {
+    "question": "How much did Higgsfield raise in its latest funding round?",
+    "answer": "$400 million",
+    "rank": 2,
+    "url": "https://intelcapital.com/higgsfield-raises-400-million-series-b-financing-at-5-4-billion-valuation-with-annualized-revenue-reaching-700-million",
+    "at": "2026-11-30T09:04:43.582113+00:00",
+    "dataset_sha256": "132bd52949f5cfc5437aa8a28fdeb42240fb1855b24e9e1bb63a5de230d72717"
+  },
+  {
+    "question": "How much did Teragen Energy raise in its latest funding round?",
+    "answer": "$6 million",
+    "rank": 1,
+    "url": "https://enlit.world/library/teragen-energy-raises-6-million-to-develop-fuel-cell-tech",
+    "at": "2026-11-30T09:04:45.679747+00:00",
+    "dataset_sha256": "132bd52949f5cfc5437aa8a28fdeb42240fb1855b24e9e1bb63a5de230d72717"
+  },
+  {
+    "question": "How much did Onos Health raise in its latest funding round?",
+    "answer": "$17 million",
+    "rank": 1,
+    "url": "https://onoshealth.com/news/onos-health-raised-17m-to-give-payers-clinical-visibility-into-behavioral-health-care",
+    "at": "2026-11-30T09:04:47.419916+00:00",
+    "dataset_sha256": "132bd52949f5cfc5437aa8a28fdeb42240fb1855b24e9e1bb63a5de230d72717"
+  },
+  {
+    "question": "How much did SiFly raise in its latest funding round?",
+    "answer": "$20 million",
+    "rank": 1,
+    "url": "https://pulse2.com/sifly-raises-20-million-series-a-as-q12-drone-sets-3-hour-guinness-world-record/",
+    "at": "2026-11-30T09:04:52.370786+00:00",
+    "dataset_sha256": "132bd52949f5cfc5437aa8a28fdeb42240fb1855b24e9e1bb63a5de230d72717"
+  }
+]

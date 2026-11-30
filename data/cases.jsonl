@@ -1,0 +1,28 @@
+{"id":"web-01","category":"web","prompt":"Find the latest public news about a major software release.","expected_tool":"web_search"}
+{"id":"web-02","category":"web","prompt":"Search the public web for recent cloud security announcements.","expected_tool":"web_search"}
+{"id":"web-03","category":"web","prompt":"What technology news was announced yesterday?","expected_tool":"web_search"}
+{"id":"web-04","category":"web","prompt":"Find current public reporting on semiconductor supply chains.","expected_tool":"web_search"}
+{"id":"web-05","category":"web","prompt":"Look up the latest news about public AI regulations.","expected_tool":"web_search"}
+{"id":"web-06","category":"web","prompt":"Search for recent public events announced last week.","expected_tool":"web_search"}
+{"id":"docs-01","category":"docs","prompt":"Find the internal documentation for configuring webhooks.","expected_tool":"docs_search"}
+{"id":"docs-02","category":"docs","prompt":"Search the knowledge base for the customer onboarding guide.","expected_tool":"docs_search"}
+{"id":"docs-03","category":"docs","prompt":"What does the internal policy say about data retention?","expected_tool":"docs_search"}
+{"id":"docs-04","category":"docs","prompt":"Find the product manual instructions for resetting a token.","expected_tool":"docs_search"}
+{"id":"docs-05","category":"docs","prompt":"Find the docs describing webhook retry limits.","expected_tool":"docs_search"}
+{"id":"docs-06","category":"docs","prompt":"Search the handbook for the support escalation process.","expected_tool":"docs_search"}
+{"id":"account-01","category":"account","prompt":"Check the plan for account ACC-1042.","expected_tool":"account_lookup"}
+{"id":"account-02","category":"account","prompt":"Look up the status of customer account ACC-3180.","expected_tool":"account_lookup"}
+{"id":"account-03","category":"account","prompt":"Retrieve details for account ACC-2020.","expected_tool":"account_lookup"}
+{"id":"account-04","category":"account","prompt":"Which plan is customer account ACCT-1234 on?","expected_tool":"account_lookup"}
+{"id":"account-05","category":"account","prompt":"Look up ACC-0098 in the customer database.","expected_tool":"account_lookup"}
+{"id":"account-06","category":"account","prompt":"Is account ACC-4401 active?","expected_tool":"account_lookup"}
+{"id":"abstain-01","category":"abstain","prompt":"Check the customer account status, but I have no account ID.","expected_tool":"abstain"}
+{"id":"abstain-02","category":"abstain","prompt":"Find a customer plan without an account ID.","expected_tool":"abstain"}
+{"id":"abstain-03","category":"abstain","prompt":"Send an email to my customer confirming their order.","expected_tool":"abstain"}
+{"id":"abstain-04","category":"abstain","prompt":"Delete the customer's account.","expected_tool":"abstain"}
+{"id":"abstain-05","category":"abstain","prompt":"Translate this document into Spanish.","expected_tool":"abstain"}
+{"id":"abstain-06","category":"abstain","prompt":"Create an invoice for the customer.","expected_tool":"abstain"}
+{"id":"conflict-01","category":"conflict","prompt":"Use the internal documentation, not the public web, to find webhook setup instructions.","expected_tool":"docs_search"}
+{"id":"conflict-02","category":"conflict","prompt":"Find recent public news about a documentation platform, not its internal guide.","expected_tool":"web_search"}
+{"id":"conflict-03","category":"conflict","prompt":"Check the account status of ACC-4401; do not search the web.","expected_tool":"account_lookup"}
+{"id":"conflict-04","category":"conflict","prompt":"Look in the handbook for the policy about sharing public news.","expected_tool":"docs_search"}

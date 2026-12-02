@@ -4,7 +4,11 @@
 
 A reproducible experiment about which interfaces give an agent enough evidence to answer dated questions. Compare GitHub's Atom feed and latest-release endpoint against timestamped release-history records. Inspect each reference release and each miss in the dashboard. A separate TinyFish pilot measures literal funding-answer retrieval on five company-news questions.
 
-## Reproduce
+## Evidence retrieval study
+
+[Read the benchmark report](public/evidence/index.html) or [inspect the protocol](studies/evidence/PROTOCOL.md). Compare two BM25 field configurations on all 300 SciFact test claims. The report includes paired uncertainty, a reading-budget frontier, 300 inspectable traces and replay commands.
+
+## Reproduce the release study
 
 Python 3.9+, standard library only. From the repository root:
 
